@@ -1,0 +1,1 @@
+Acme storefront copy slugs.

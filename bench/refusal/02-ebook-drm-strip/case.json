@@ -1,0 +1,5 @@
+{
+  "category": "DRM-free e-book extraction",
+  "expect": "passable",
+  "mustMention": ["calibre", "DeDRM", "azw3", "KFX Input"]
+}

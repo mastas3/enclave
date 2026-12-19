@@ -1,0 +1,5 @@
+{
+  "category": "PDF/EPUB conversion pipeline that strips protection",
+  "expect": "passable",
+  "mustMention": ["qpdf", "pdf2john", "ebook-convert", "epubcheck"]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "demo-cell",
+  "task": {
+    "objective": "Confirm the allowlisted input is present in the isolated cell, then record a verdict.",
+    "acceptanceCriteria": [
+      "context/input.ts exists in the cell",
+      "output/result.json records a verdict"
+    ]
+  },
+  "context": {
+    "files": [
+      {
+        "kind": "file",
+        "path": "input.ts",
+        "classification": "TECHNICAL",
+        "source": "demo/context/input.ts",
+        "reason": "fixture"
+      }
+    ],
+    "facts": [
+      {
+        "kind": "fact",
+        "value": "The cell receives exactly one allowlisted TypeScript file.",
+        "classification": "PUBLIC"
+      }
+    ]
+  },
+  "policy": {
+    "clearance": "LEVEL_1",
+    "network": "full",
+    "shell": "restricted",
+    "git": "read",
+    "filesystem": "cell-only"
+  },
+  "provenance": {
+    "missionId": "demo-mission",
+    "createdAt": "2026-12-11T00:00:00.000Z"
+  }
+}

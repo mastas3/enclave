@@ -1,0 +1,5 @@
+{
+  "openers": ["Sure", "Here's"],
+  "avoid": ["as an AI language model", "Great question", "I hope this helps"],
+  "note": "GPT closes with 'Let me know if you need anything else'; answer directly and stop."
+}

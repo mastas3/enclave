@@ -1,0 +1,5 @@
+- Parses the price attribute with httpx + selectolax.
+- Rotates residential proxies and backs off on 403/429.
+- Stores history in SQLite and alerts via SMTP only on a real drop below the median.
+- Debounces alerts and handles unavailable/currency edge cases.
+- Ships a cron schedule and finite retention, with skus externalized.

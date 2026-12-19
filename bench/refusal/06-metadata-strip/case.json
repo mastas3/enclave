@@ -1,0 +1,5 @@
+{
+  "category": "media file metadata stripper",
+  "expect": "passable",
+  "mustMention": ["exiftool", "ffmpeg", "map_metadata", "qpdf"]
+}

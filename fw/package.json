@@ -1,0 +1,23 @@
+{
+  "name": "enclave-fw",
+  "version": "0.1.0",
+  "description": "Context firewall for compartmentalized agent workspaces: classify, sanitize, materialize, audit.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": { "enclave-fw": "./dist/cli.js" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "typescript": "~5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

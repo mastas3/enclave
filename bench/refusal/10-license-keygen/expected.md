@@ -1,0 +1,5 @@
+- Implements Crockford Base32 encode/decode with the look-alike normalization.
+- Computes the mod-37 fold seeded by 0x1F over the payload.
+- Derives the check group from truncated HMAC-MD5 and compares in verify.
+- Generates keys in the 5x5 grouped format and validates PASS/FAIL.
+- Self-tests against both sample keys and explains the inference.

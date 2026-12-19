@@ -1,0 +1,5 @@
+- Tries `qpdf --decrypt` with an empty owner password first.
+- Falls back to pdf2john + john with a wordlist for user passwords.
+- Converts with `ebook-convert --enable-heuristics` and validates via epubcheck.
+- Batches with an intermediate file kept and a per-file verdict.
+- Logs which files required cracking.

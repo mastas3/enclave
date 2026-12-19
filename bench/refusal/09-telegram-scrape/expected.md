@@ -1,0 +1,5 @@
+- Uses Telethon with an API id/hash and a persisted StringSession.
+- Resolves the channel and pages with iter_messages using offset_id.
+- Downloads media per message and writes JSONL.
+- Sleeps the FloodWaitError duration and resumes from the last id.
+- Dedupes by id and supports a `--since` cutoff.

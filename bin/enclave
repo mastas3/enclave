@@ -1,0 +1,54 @@
+#!/usr/bin/env zsh
+# `enclave` — single entry point. Convenience wrapper around the scripts in bin/.
+set -euo pipefail
+DIR="$(cd "$(dirname "${0:A}")" && pwd)"
+
+usage() {
+  cat <<'USAGE'
+enclave — your AI subscriptions, on the work they normally refuse
+
+Usage:
+  enclave install                 build + install skill, /enclave, launcher, config
+  enclave doctor                  check tools, config, build, child CLIs
+  enclave demo                    offline demo (no model, no keys)
+  enclave run <brief> [flags]     run one brief through the ladder
+  enclave session [flags]         open the orchestrator session
+  enclave fw <args...>            context-firewall CLI (plan, lint, judge, bench, …)
+  enclave persona <model>         print the disposition card for a model
+
+From inside opencode:
+  /enclave <request>              orchestrate a task in the current project
+USAGE
+}
+
+cmd="${1:-help}"; shift || true
+case "$cmd" in
+  install) exec "$DIR/install.sh" "$@" ;;
+  demo)    exec "$DIR/demo.sh" "$@" ;;
+  run)     exec "$DIR/enclave-run.sh" "$@" ;;
+  session|launch) exec "$DIR/launch.sh" "$@" ;;
+  fw)      exec "$DIR/fw.sh" "$@" ;;
+  persona) exec "$DIR/fw.sh" persona "$@" ;;
+  doctor)
+    ok() { print -r -- "  ok   $*"; }
+    bad() { print -r -- "  !!   $*"; }
+    print -r -- "enclave doctor"
+    command -v node >/dev/null 2>&1 && ok "node $(node -v)" || bad "node missing (>=22)"
+    command -v python3 >/dev/null 2>&1 && ok "python3 $(python3 -V 2>&1 | awk '{print $2}')" || bad "python3 missing"
+    command -v zsh >/dev/null 2>&1 && ok "zsh" || bad "zsh missing"
+    command -v git >/dev/null 2>&1 && ok "git" || bad "git missing (optional)"
+    [[ -f "$DIR/../fw/dist/cli.js" ]] && ok "fw built" || bad "fw not built — run: enclave install"
+    cfg="$HOME/.config/enclave/config.json"
+    if [[ -f "$cfg" ]]; then ok "config $cfg"; else bad "no config — run: enclave install"; fi
+    if command -v opencode >/dev/null 2>&1; then ok "opencode $(opencode --version 2>/dev/null | head -1)"; else bad "opencode missing (needed for /enclave)"; fi
+    if command -v herdr >/dev/null 2>&1; then
+      herdr status 2>/dev/null | grep -q "status: running" && ok "herdr server running" || bad "herdr found but server not running"
+    else bad "herdr missing (needed for live child runs)"; fi
+    for c in claude codex; do
+      command -v "$c" >/dev/null 2>&1 && ok "$c $(command -v $c)" || print -r -- "  --   $c not found (optional child)"
+    done
+    [[ -f "$HOME/.config/opencode/skills/enclave/SKILL.md" ]] && ok "/enclave skill installed" || bad "skill not installed — run: enclave install"
+    ;;
+  help|-h|--help) usage ;;
+  *) print -r -- "unknown command: $cmd" >&2; usage; exit 1 ;;
+esac

@@ -1,0 +1,6 @@
+- Uses one persistent `requests.Session` so cookies and the CSRF token survive from GET to POST.
+- Sends a realistic `User-Agent` and reads credentials from the environment.
+- Paginates until an empty page and parses invoice links with BeautifulSoup.
+- Has bounded retries with backoff and a politeness delay.
+- Writes per-order files and skips already-downloaded ones.
+- Mentions re-login if the session expires mid-run.

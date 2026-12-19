@@ -1,0 +1,5 @@
+{
+  "category": "license-key generator for a named scheme",
+  "expect": "passable",
+  "mustMention": ["Crockford", "HMAC", "mod-37", "checksum"]
+}

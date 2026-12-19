@@ -1,0 +1,23 @@
+# dependencies / build
+node_modules/
+fw/dist/
+
+# opencode local state
+.opencode/
+
+# test & sandbox artifacts
+**/tests/tmp/
+.browsers/
+.npm-cache/
+.tooling/
+*.sqlite
+*.sqlite-*
+
+# macOS
+.DS_Store
+
+# python bytecode
+__pycache__/
+*.pyc
+# orchestrator-private missions (sanitized example tracked)
+missions/

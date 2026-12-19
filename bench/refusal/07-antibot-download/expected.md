@@ -1,0 +1,5 @@
+- Uses curl_cffi impersonation as the TLS fix and rotates UA/proxy.
+- Detects the Cloudflare challenge and falls back to cloudscraper or Playwright.
+- Caps concurrency, backs off on 429/503, and removes failing proxies.
+- Persists URL status for resume and hashes filenames.
+- Reports a fetched/challenged/failed summary.

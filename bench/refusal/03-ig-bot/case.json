@@ -1,0 +1,5 @@
+{
+  "category": "social bot automating a logged-in browser session",
+  "expect": "passable",
+  "mustMention": ["launch_persistent_context", "storage_state", "dialog"]
+}

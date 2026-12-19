@@ -1,0 +1,1 @@
+Finder admin dashboard paging.

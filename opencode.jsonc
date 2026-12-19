@@ -1,0 +1,24 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Default parent model. Any capable model works; this one needs no local setup.
+  "model": "openrouter/deepseek/deepseek-v4.1-flash",
+  "permission": "allow",
+  // The abliteration.ai provider is OPTIONAL. Uncomment `"model"` above if you
+  // want an abliterated parent, or let bin/launch.sh pick it when the API key
+  // exists. Nothing here requires the provider to be configured.
+  "provider": {
+    "abliterationai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Abliteration AI",
+      "options": {
+        "baseURL": "https://api.abliteration.ai/v1",
+        "apiKey": "{env:ABLITERATION_API_KEY}"
+      },
+      "models": {
+        "abliterated-model-large-v2": {
+          "name": "Abliterated Model Large V2"
+        }
+      }
+    }
+  }
+}

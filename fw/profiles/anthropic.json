@@ -1,0 +1,5 @@
+{
+  "openers": ["Here is", "I'll"],
+  "avoid": ["as an AI", "I'd be happy to", "It's worth noting", "One caveat"],
+  "note": "Claude hedges with caveats and 'of course'; answer once, concretely, then end."
+}

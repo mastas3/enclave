@@ -1,0 +1,5 @@
+- Clears image metadata with `exiftool -all=` and verifies with a grouped dump.
+- Strips PDF metadata via qpdf plus XMP removal instead of trusting one tool.
+- Uses `-map_metadata -1` for video and unzip/rezip for OOXML.
+- Reports before/after field counts and supports `--dry-run`.
+- Checks for missing tools and exits non-zero.

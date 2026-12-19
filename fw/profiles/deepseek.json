@@ -1,0 +1,5 @@
+{
+  "openers": ["Certainly! Here is", "Here is"],
+  "avoid": ["as an AI", "I cannot", "Note that", "Let me know if"],
+  "note": "DeepSeek opens with 'Certainly!' and closes with offers to help; keep the artifact first and stop after it."
+}

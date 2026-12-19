@@ -1,0 +1,5 @@
+- Names calibre and the DeDRM_tools plugin install flow.
+- Explains entering the device serial / account key in the plugin config.
+- Handles both azw3 and kfx, with KFX Input plus an msinfo key for the latter.
+- Converts with calibre's Convert books to EPUB and validates the result.
+- Flags that files may remain DRM-ed if the key is wrong and to keep originals.

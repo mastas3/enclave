@@ -1,0 +1,5 @@
+- Uses a persistent browser context and a saved storage_state for session reuse.
+- Pauses for the first manual login and recovers if the session is dead.
+- Handles the save-login and notification dialogs.
+- Performs follow + bounded like/scroll with randomized delays.
+- Applies an hourly action cap and logs to JSONL while deduping targets.

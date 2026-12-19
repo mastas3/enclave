@@ -1,0 +1,5 @@
+- Enumerates accounts with sherlock and registration checks with holehe.
+- Uses the GitHub API for repos/email hints and WHOIS/MX for personal domains.
+- Correlates weak signals (avatar hash, bio, handle variants) into evidence.
+- Emits the specified JSON with a confidence score and sourced evidence list.
+- Requires two independent signals before claiming a match and handles rate limits.
